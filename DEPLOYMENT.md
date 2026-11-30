@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This project is pre-configured for static deployment on **Vercel** or **GitHub Pages** (using `base: './'` in `vite.config.ts` and no backend or API keys).
+This project is pre-configured for **Vercel** (primary production deployment at `/`) and **GitHub Pages** (secondary deployment at `/Jainika-portfolio/`).
 
 ## Before You Deploy
 Copy your two WorldQuant certificate PDFs into `public/certificates/`:
@@ -9,41 +9,39 @@ Copy your two WorldQuant certificate PDFs into `public/certificates/`:
 
 Verify locally:
 ```bash
+npm ci
 npm run build
 npm run preview
 ```
 
 ---
 
-## Option A: Deploy to GitHub Pages (Automated via GitHub Actions)
+## Option A: Deploy to Vercel (Primary Production Target)
 
-A workflow is already included at `.github/workflows/deploy.yml`.
-
-1. Initialize Git and push to your GitHub repository (e.g., `Jainika-portfolio` or a new repository):
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "feat: build complete developer portfolio"
-   git remote add origin https://github.com/jainika-creates/<YOUR-REPO-NAME>.git
-   git push -u origin main
-   ```
-2. Open your repository on GitHub -> **Settings** -> **Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` will automatically build `dist/` and publish your live URL at `https://jainika-creates.github.io/<YOUR-REPO-NAME>/`.
-
----
-
-## Option B: Deploy to Vercel
-
-A `vercel.json` configuration is already included.
-
-### Via Vercel Dashboard (Recommended)
-1. Push this project to GitHub (`jainika-creates`).
-2. Visit [vercel.com/new](https://vercel.com/new) and import your repository.
-3. Vercel automatically detects Vite (`npm run build`, output directory `dist`). Click **Deploy**.
+`vercel.json` and `vite.config.ts` (`base: process.env.VITE_BASE_PATH || '/'`) are pre-configured for Vite with SPA rewrites:
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: `dist`
 
 ### Via Vercel CLI
 ```bash
-npm install -g vercel
+vercel login
+vercel link --repo https://github.com/jainika-creates/Jainika-portfolio
 vercel --prod
 ```
+
+### Via Vercel Dashboard
+1. Visit [vercel.com/new](https://vercel.com/new) and import `jainika-creates/Jainika-portfolio`.
+2. Confirm framework **Vite**, install command `npm ci`, build command `npm run build`, output directory `dist`.
+3. Click **Deploy**.
+
+---
+
+## Option B: Deploy to GitHub Pages (Secondary Target)
+
+`.github/workflows/deploy.yml` runs `npm run build:gh-pages` (`vite build --base=/Jainika-portfolio/`) automatically on every push to `main`.
+
+1. Open `https://github.com/jainika-creates/Jainika-portfolio/settings/pages`.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Re-run the latest workflow in **Actions** (or push a commit to `main`).
+4. Live URL: `https://jainika-creates.github.io/Jainika-portfolio/`.

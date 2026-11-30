@@ -737,8 +737,10 @@ code,
 
 .search-box {
   position: relative;
-  min-width: 260px;
-  flex: 0 1 320px;
+  min-width: 0;
+  width: 100%;
+  max-width: 340px;
+  flex: 1 1 240px;
 }
 
 .search-box__icon {
@@ -945,6 +947,14 @@ code,
   background: rgba(15, 23, 42, 0.9);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.evidence-link,
+.pr-card__title,
+.project-card__title,
+.dashboard-card__code {
+  overflow-wrap: anywhere;
 }
 
 .pr-card__cta {

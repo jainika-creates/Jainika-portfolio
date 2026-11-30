@@ -130,56 +130,14 @@ export const SKILLS: SkillItem[] = [
     evidenceUrl: 'https://github.com/S-AI-Projects/tips/pull/75',
     note: 'Authored automated subprocess and tempfile verification suites across R11-T031–R11-T040.',
   },
-  {
-    name: 'HTML5',
-    category: 'Programming Languages',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
-    note: 'Built semantic multi-section layouts, SVG defs, and accessible markup.',
-  },
-  {
-    name: 'CSS3',
-    category: 'Programming Languages',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
-    note: 'Engineered responsive layouts, CSS variables, Grid/Flexbox cards, and dark-mode styling.',
-  },
-  {
-    name: 'JavaScript',
-    category: 'Programming Languages',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
-    note: 'Implemented DOM interactivity, validation, clipboard feedback, and UI filtering.',
-  },
-  {
-    name: 'TypeScript (Codebase Exposure)',
-    category: 'Programming Languages',
-    evidenceLabel: 'shreyasahi1308-sudo/CodeX',
-    evidenceUrl: 'https://github.com/shreyasahi1308-sudo/CodeX',
-    note: 'Collaborator on a TypeScript monorepo spanning React frontend and Express API.',
-  },
 
   // Web Development
   {
-    name: 'React + TypeScript + Vite',
-    category: 'Web Development',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
-    note: 'Component-based responsive portfolio architecture built and bundled with Vite.',
-  },
-  {
-    name: 'Responsive UI & Accessibility',
-    category: 'Web Development',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
-    note: 'Mobile-first breakpoints, semantic landmarks, ARIA labels, and high-contrast dark theme.',
-  },
-  {
     name: 'GitHub Pages Static Deployment',
     category: 'Web Development',
-    evidenceLabel: 'jainika-creates/Jainika-portfolio',
-    evidenceUrl: 'https://jainika-creates.github.io/Jainika-portfolio/',
-    note: 'Automated CI/CD static site build and deployment via GitHub Actions.',
+    evidenceLabel: '.github/workflows/deploy.yml',
+    evidenceUrl: 'https://github.com/jainika-creates/Jainika-portfolio/blob/main/.github/workflows/deploy.yml',
+    note: 'Configured environment-aware Vite build and GitHub Actions workflow for static deployment.',
   },
 
   // AI and Machine Learning
@@ -586,7 +544,6 @@ export const PROJECTS: ProjectItem[] = [
       'Solo author & maintainer (`jainika-creates/Jainika-portfolio`) — authored initial static HTML/CSS/JS codebase (`4,846` lines) and rebuilt into modular TypeScript components.',
     repoUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
     docsUrl: 'https://github.com/jainika-creates/Jainika-portfolio/blob/main/README.md',
-    liveDemoUrl: 'https://jainika-creates.github.io/Jainika-portfolio/',
     highlights: [
       'Modular React + TypeScript components',
       'Automated GitHub Pages CI/CD deployment',
@@ -778,7 +735,6 @@ export const CASE_STUDIES: CaseStudyDetail[] = [
     badge: '100% Solo Authored',
     repoUrl: 'https://github.com/jainika-creates/Jainika-portfolio',
     readmeUrl: 'https://github.com/jainika-creates/Jainika-portfolio/blob/main/README.md',
-    liveDemoUrl: 'https://jainika-creates.github.io/Jainika-portfolio/',
     problemDefinition:
       'Replace an initial placeholder HTML/CSS/JS prototype containing inaccurate details with an authentic, maintainable, dark-themed engineering portfolio strictly grounded in verified GitHub repositories, S&AI PRs, and academic credentials.',
     solutionArchitecture:
@@ -843,7 +799,7 @@ export const CERTIFICATES: CertificateAchievement[] = [
     issuer: 'WorldQuant BRAIN',
     level: 'Gold Level',
     fileName: 'WorldQuant Challenge Gold Certificate.pdf',
-    pdfPath: './certificates/WorldQuant%20Challenge%20Gold%20Certificate.pdf',
+    pdfPath: `${import.meta.env.BASE_URL}certificates/WorldQuant%20Challenge%20Gold%20Certificate.pdf`,
     description:
       'Awarded Gold Level recognition in the WorldQuant BRAIN Challenge for quantitative modeling and alpha research performance.',
   },
@@ -853,7 +809,7 @@ export const CERTIFICATES: CertificateAchievement[] = [
     issuer: 'WorldQuant BRAIN',
     level: 'Silver Level',
     fileName: 'WorldQuant Challenge Silver Certificate.pdf',
-    pdfPath: './certificates/WorldQuant%20Challenge%20Silver%20Certificate.pdf',
+    pdfPath: `${import.meta.env.BASE_URL}certificates/WorldQuant%20Challenge%20Silver%20Certificate.pdf`,
     description:
       'Awarded Silver Level recognition in the WorldQuant BRAIN Challenge for quantitative strategy formulation and research execution.',
   },

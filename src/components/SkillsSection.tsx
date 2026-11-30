@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Code2, Globe, BrainCircuit, Wrench, Layers } from 'lucide-react';
+import { ExternalLink, ArrowDownRight, Code2, Globe, BrainCircuit, Wrench, Layers } from 'lucide-react';
 import { SKILLS, SKILL_CATEGORIES, type SkillCategory } from '../data/portfolioData';
 
 const CATEGORY_ICONS: Record<SkillCategory, typeof Code2> = {
@@ -85,7 +85,7 @@ export function SkillsSection() {
                             className="evidence-link"
                           >
                             <span>{skill.evidenceLabel}</span>
-                            <ExternalLink size={12} />
+                            {isExternal ? <ExternalLink size={12} /> : <ArrowDownRight size={12} />}
                           </a>
                         </div>
                         <p className="skill-item__note">{skill.note}</p>
